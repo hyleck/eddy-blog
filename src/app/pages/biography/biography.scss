@@ -1,0 +1,92 @@
+.bio-hero {
+  padding-top: 130px;
+  color: #fff;
+  background:
+    linear-gradient(90deg, rgba(27, 30, 42, 0.92), rgba(27, 30, 42, 0.55)),
+    url('/assets/hero-property.webp') center/cover;
+}
+.bio-grid {
+  min-height: 610px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+}
+.bio-grid img {
+  max-height: 600px;
+  justify-self: center;
+}
+.bio-grid > div {
+  align-self: center;
+}
+.bio-grid h1 {
+  margin: 10px 0 20px;
+  font-size: clamp(55px, 7vw, 90px);
+  line-height: 0.95;
+}
+.bio-grid p {
+  max-width: 520px;
+  font-size: 18px;
+}
+.story {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 70px;
+}
+.story p {
+  font-size: 16px;
+  line-height: 1.9;
+}
+.credentials {
+  display: grid;
+  gap: 16px;
+}
+.credentials div {
+  padding: 25px;
+  border-left: 4px solid #f5821f;
+  background: #f5f4f1;
+}
+.credentials strong,
+.credentials span {
+  display: block;
+}
+.credentials strong {
+  font-size: 34px;
+  color: #1b1e2a;
+}
+.credentials span {
+  margin-top: 7px;
+  color: #677080;
+}
+.values {
+  padding: 100px 0;
+  color: #fff;
+  text-align: center;
+  background: #1b1e2a;
+}
+.values h2 {
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.1;
+}
+.values p {
+  max-width: 750px;
+  margin: 22px auto 30px;
+  font-size: 17px;
+}
+@media (max-width: 800px) {
+  .bio-hero {
+    padding-top: 30px;
+  }
+  .bio-grid,
+  .story {
+    grid-template-columns: 1fr;
+  }
+  .bio-grid {
+    text-align: center;
+  }
+  .bio-grid img {
+    order: 2;
+  }
+  .story {
+    gap: 35px;
+  }
+}

@@ -1,0 +1,57 @@
+<section class="page-hero contact-hero">
+  <div>
+    <p class="eyebrow light">HABLEMOS</p>
+    <h1>Contacto</h1>
+    <p>Estoy disponible para ayudarte a tomar tu próxima decisión inmobiliaria.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="section-shell contact-grid">
+    <div class="form-side">
+      <p class="eyebrow">FORMULARIO DE CONTACTO</p>
+      <h2 class="section-title">¿En qué te puedo ayudar?</h2>
+      <p>
+        Si eres adquiriente, propietario que busca vender, o asesor interesado en ser parte de eXp
+        Realty, completa el formulario.
+      </p>
+      <form (ngSubmit)="submit()">
+        <div class="two">
+          <label>Nombre<input name="name" [(ngModel)]="name" required /></label
+          ><label>Teléfono<input name="phone" [(ngModel)]="phone" required /></label>
+        </div>
+        <label>Email<input type="email" name="email" [(ngModel)]="email" required /></label
+        ><label
+          >¿En qué te puedo ayudar?<select name="help" [(ngModel)]="help">
+            <option>Asesor</option>
+            <option>Adquiriente</option>
+            <option>Vendedor</option>
+          </select></label
+        ><label
+          >Mensaje<textarea
+            name="message"
+            [(ngModel)]="message"
+            rows="6"
+            required
+          ></textarea></label
+        ><button class="button" type="submit">Enviar por WhatsApp</button>
+        @if (sent()) {
+          <p class="success">Se abrió WhatsApp con tu mensaje.</p>
+        }
+      </form>
+    </div>
+    <aside>
+      <div><b>Teléfono / WhatsApp</b><a href="https://wa.me/18099743331">+1 809 974-3331</a></div>
+      <div>
+        <b>Correo electrónico</b
+        ><a href="mailto:eddy.exprealty@gmail.com">eddy.exprealty&#64;gmail.com</a>
+      </div>
+      <div>
+        <b>Dirección</b>
+        <p>
+          Centro Comercial La Trinitaria, Módulo 104, Av. Juan Pablo Duarte, Santiago de los
+          Caballeros, República Dominicana
+        </p>
+      </div>
+    </aside>
+  </div>
+</section>

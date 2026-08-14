@@ -1,0 +1,28 @@
+<section class="page-hero blog-hero">
+  <div>
+    <p class="eyebrow light">IDEAS PARA INVERSIONISTAS</p>
+    <h1>Blog</h1>
+    <p>Conocimiento y experiencias para tomar mejores decisiones inmobiliarias.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="section-shell">
+    <div class="posts">
+      @for (post of posts(); track post._id) {
+        <article>
+          <a [routerLink]="['/blog', post._id]"
+            ><img [src]="content.newsImage(post)" [alt]="post.title"
+          /></a>
+          <div>
+            <time>{{ content.newsDate(post) }}</time>
+            <h2>
+              <a [routerLink]="['/blog', post._id]">{{ post.title }}</a>
+            </h2>
+            <p>{{ content.plainText(post.description).slice(0, 260) }}…</p>
+            <a class="read" [routerLink]="['/blog', post._id]">Leer más →</a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

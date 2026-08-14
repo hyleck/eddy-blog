@@ -1,0 +1,50 @@
+@if (project(); as item) {
+  <section
+    class="detail-hero"
+    [style.background-image]="
+      'linear-gradient(rgba(27,30,42,.55),rgba(27,30,42,.55)),url(' +
+      content.propertyImage(item) +
+      ')'
+    "
+  >
+    <div class="section-shell">
+      <p class="eyebrow light">PROYECTO</p>
+      <h1>{{ item.adTitle }}</h1>
+      <p class="location">{{ content.propertyLocation(item) }}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-shell detail-grid">
+      <article>
+        <h2>Una oportunidad para invertir</h2>
+        <div class="facts">
+          <strong>{{ content.propertyPrice(item) }}</strong>
+          @if (item.rooms) {
+            <span>{{ item.rooms }} habitaciones</span>
+          }
+          @if (item.bathrooms) {
+            <span>{{ item.bathrooms }} baños</span>
+          }
+          @if (item.parkingSlots) {
+            <span>{{ item.parkingSlots }} parqueos</span>
+          }
+        </div>
+        <div class="wp-content" [innerHTML]="item.generalDescription"></div>
+        <div class="gallery">
+          @for (image of content.propertyImages(item); track image) {
+            <img [src]="image" [alt]="item.adTitle" loading="lazy" />
+          }
+        </div>
+      </article>
+      <aside>
+        <h3>¿Te interesa este proyecto?</h3>
+        <p>Recibe asesoría personalizada, disponibilidad y precios actualizados.</p>
+        <a class="button" href="https://wa.me/18099743331" target="_blank" rel="noopener"
+          >Hablar con Eddy</a
+        ><a class="external" [href]="content.propertyUrl(item)" target="_blank" rel="noopener"
+          >Ver en EPKasa</a
+        ><a class="back" routerLink="/proyectos">← Todos los proyectos</a>
+      </aside>
+    </div>
+  </section>
+}

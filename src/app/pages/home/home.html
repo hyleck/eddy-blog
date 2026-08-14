@@ -1,0 +1,131 @@
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="section-shell hero-grid">
+    <div class="hero-photo"><img src="assets/eddy-hero.webp" alt="Eddy Peña" /></div>
+    <div class="hero-copy">
+      <p class="eyebrow light">ASESOR INMOBILIARIO</p>
+      <h1>Eddy Peña</h1>
+      <h2>Inversiones inmobiliarias de alta rentabilidad</h2>
+      <p>
+        Soy asesor financiero con más de 10 años de experiencia en el sector de bienes raíces. Te
+        guiaré para tomar las mejores decisiones.
+      </p>
+      <a class="button" routerLink="/blog">Ir al blog</a>
+    </div>
+  </div>
+</section>
+
+<section class="section opportunities">
+  <div class="section-shell">
+    <p class="eyebrow">PORTAFOLIO</p>
+    <h2 class="section-title">Oportunidades de inversión</h2>
+    <p class="lead">
+      Invierte ahora en algunas de estas propiedades inmobiliarias de alto rendimiento.
+    </p>
+    <div class="project-grid">
+      @for (property of opportunities(); track property._id) {
+        <a
+          class="project-card"
+          [href]="content.propertyUrl(property)"
+          target="_blank"
+          rel="noopener"
+          ><img [src]="content.propertyImage(property)" [alt]="property.adTitle" /><span></span>
+          <div class="property-copy">
+            <p>{{ content.propertyPrice(property) }}</p>
+            <h3>{{ property.adTitle }}</h3>
+            <small>{{ content.propertyLocation(property) }}</small>
+          </div>
+          ></a
+        >
+      }
+    </div>
+    <div class="center">
+      <a class="button dark" href="https://epkasa.com/buscar" target="_blank" rel="noopener"
+        >Ver propiedades</a
+      >
+    </div>
+  </div>
+</section>
+
+<section class="guide">
+  <div class="section-shell guide-grid">
+    <div>
+      <p class="eyebrow light">GUÍA PARA INVERSIONISTAS</p>
+      <h2>Las 6 variables que debes analizar antes de invertir en un inmueble turístico</h2>
+      <a
+        class="button"
+        href="https://eddypena.com.do/6-variables-para-analizar-antes-de-adquirir-un-inmueble-turistico/"
+        target="_blank"
+        rel="noopener"
+        >¡Quiero la guía!</a
+      >
+    </div>
+    <img src="assets/ebook.webp" alt="Guía para inversionistas" />
+  </div>
+</section>
+
+<section class="section experience">
+  <div class="section-shell split">
+    <img src="assets/eddy-experience.webp" alt="Experiencia de Eddy Peña" />
+    <div>
+      <p class="eyebrow">EXPERIENCIA</p>
+      <h2 class="section-title">Más de 10 años de experiencia en Bienes Raíces</h2>
+      <p>
+        En mi trayectoria he asesorado a grandes inversores de toda la región norte y el país;
+        además, he ayudado al crecimiento de cientos de asesores:
+      </p>
+      <ul>
+        <li>Director 2018 de la AEI Zona Norte</li>
+        <li>Licenciado en Contabilidad</li>
+        <li>Asesor financiero</li>
+        <li>Ingeniería civil (cursando)</li>
+        <li>Especialista en la ley 155-17 sobre lavado de activos</li>
+      </ul>
+      <a class="text-link" routerLink="/biografia">Ver más →</a>
+    </div>
+  </div>
+</section>
+
+<section class="team">
+  <div class="section-shell">
+    <p class="eyebrow light">CRECE CON NOSOTROS</p>
+    <h2>Únete al equipo de<br />los agentes exitosos</h2>
+    <p>¡Contáctame!</p>
+    <div class="logos">
+      <img src="assets/exp-logo.png" alt="eXp Realty" /><img
+        src="assets/c5-logo.webp"
+        alt="C5 Global"
+      />
+    </div>
+    <a class="button" routerLink="/contacto">Únete</a>
+  </div>
+</section>
+
+<section class="section blog-preview">
+  <div class="section-shell">
+    <p class="eyebrow">CONOCIMIENTO</p>
+    <h2 class="section-title">Blog</h2>
+    <p class="lead">
+      Comparto conocimiento, experiencias y consejos para tomar mejores decisiones al invertir en
+      una propiedad inmobiliaria.
+    </p>
+    <div class="post-grid">
+      @for (post of posts(); track post._id) {
+        <article class="post-card">
+          <a [routerLink]="['/blog', post._id]"
+            ><img [src]="content.newsImage(post)" [alt]="post.title"
+          /></a>
+          <div>
+            <time>{{ content.newsDate(post) }}</time>
+            <h3>
+              <a [routerLink]="['/blog', post._id]">{{ post.title }}</a>
+            </h3>
+            <p>{{ content.plainText(post.description).slice(0, 180) }}…</p>
+            <a class="text-link" [routerLink]="['/blog', post._id]">Leer más →</a>
+          </div>
+        </article>
+      }
+    </div>
+    <div class="center"><a class="button dark" routerLink="/blog">Blog</a></div>
+  </div>
+</section>

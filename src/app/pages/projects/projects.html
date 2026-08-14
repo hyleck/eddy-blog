@@ -1,0 +1,24 @@
+<section class="page-hero">
+  <div>
+    <p class="eyebrow light">INVIERTE EN REPÚBLICA DOMINICANA</p>
+    <h1>Proyectos inmobiliarios</h1>
+    <p>Una selección de propiedades con alto potencial de rentabilidad.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="section-shell">
+    <div class="catalog">
+      @for (item of items(); track item._id) {
+        <a class="card" [routerLink]="['/proyecto', item._id]"
+          ><img [src]="content.propertyImage(item)" [alt]="item.adTitle" />
+          <div>
+            <p>{{ content.propertyPrice(item) }}</p>
+            <h2>{{ item.adTitle }}</h2>
+            <small>{{ content.propertyLocation(item) }}</small>
+            <span>Ver proyecto →</span>
+          </div></a
+        >
+      }
+    </div>
+  </div>
+</section>

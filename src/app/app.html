@@ -1,0 +1,73 @@
+<header class="site-header">
+  <a class="brand" routerLink="/" (click)="closeMenu()"
+    ><img src="assets/logo.webp" alt="Eddy Peña by eXp Realty"
+  /></a>
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-label="Abrir menú"
+    (click)="menuOpen.set(!menuOpen())"
+  >
+    <span></span><span></span><span></span>
+  </button>
+  <nav [class.open]="menuOpen()">
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="closeMenu()"
+      >Inicio</a
+    >
+    <a href="https://epkasa.com/buscar" target="_blank" rel="noopener">Buscar inmueble</a>
+    <a routerLink="/proyectos" routerLinkActive="active" (click)="closeMenu()">Proyectos</a>
+    <a routerLink="/blog" routerLinkActive="active" (click)="closeMenu()">Blog</a>
+    <a routerLink="/biografia" routerLinkActive="active" (click)="closeMenu()">Biografía</a>
+    <a routerLink="/contacto" routerLinkActive="active" (click)="closeMenu()">Contacto</a>
+  </nav>
+  <a
+    class="header-cta"
+    href="https://api.whatsapp.com/send?phone=18099743331&text=%C2%A1Hola!%20Necesito%20asesor%C3%ADa%20en%20bienes%20ra%C3%ADces."
+    target="_blank"
+    rel="noopener"
+    >Contactar</a
+  >
+</header>
+<router-outlet />
+<footer class="site-footer">
+  <div class="footer-main section-shell">
+    <div class="footer-intro">
+      <img src="assets/logo.webp" alt="Eddy Peña" />
+      <p>Soy asesor inmobiliario especializado en propiedades de alta rentabilidad.</p>
+      <p>
+        Mis conocimientos y experiencia están a tus servicios para ayudarte a tomar la mejor
+        decisión de inversión.
+      </p>
+      <a class="button" href="https://wa.me/18099743331" target="_blank" rel="noopener"
+        >Contáctame</a
+      >
+    </div>
+    <div>
+      <h3>Navegación</h3>
+      <a routerLink="/proyectos">Proyectos</a><a routerLink="/blog">Blog</a
+      ><a routerLink="/biografia">Biografía</a><a routerLink="/contacto">Contacto</a>
+    </div>
+    <div>
+      <h3>Contacto</h3>
+      <p>
+        Centro Comercial La Trinitaria, Módulo 104, Av. Juan Pablo Duarte, Santiago de los
+        Caballeros.
+      </p>
+      <a href="mailto:eddy.exprealty@gmail.com">eddy.exprealty&#64;gmail.com</a
+      ><a href="https://wa.me/18099743331" target="_blank" rel="noopener">(809) 974-3331</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© {{ year }} Eddy Peña. Todos los derechos reservados.</div>
+</footer>
+<a
+  class="floating-whatsapp"
+  href="https://wa.me/18099743331"
+  target="_blank"
+  rel="noopener"
+  aria-label="WhatsApp"
+  >WA</a
+>

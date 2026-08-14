@@ -1,0 +1,16 @@
+@if (post(); as item) {
+  <section class="post-head">
+    <div class="section-shell narrow">
+      <p class="eyebrow">BLOG INMOBILIARIO</p>
+      <h1>{{ item.title }}</h1>
+      <time>{{ content.newsDate(item) }}</time>
+    </div>
+  </section>
+  <div class="feature">
+    <img [src]="content.newsImage(item)" [alt]="item.title" />
+  </div>
+  <section class="section">
+    <article class="section-shell narrow article" [innerHTML]="item.description"></article>
+    <div class="section-shell narrow"><a class="back" routerLink="/blog">← Volver al blog</a></div>
+  </section>
+}
