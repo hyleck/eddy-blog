@@ -79,6 +79,9 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "allowedHosts": ["eddypena.com.do"]
+          },
           "configurations": {
             "production": {
               "buildTarget": "eddy-blog:build:production"
