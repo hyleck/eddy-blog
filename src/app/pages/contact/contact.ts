@@ -15,7 +15,7 @@ export class Contact {
   message = '';
   submit() {
     const text = `Hola Eddy, soy ${this.name}. ${this.message}`;
-    window.open(`https://wa.me/18099743331?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    window.open(`https://wa.me/18098343331?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     this.sent.set(true);
   }
 }
