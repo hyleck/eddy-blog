@@ -26,6 +26,12 @@ ng serve
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
+## Producción
+
+`npm run build` y luego `npm start` (`server.js`), que solo entrega los archivos compilados.
+
+`ng serve` (`npm run dev`) es solo para desarrollo local.
+
 ## Code scaffolding
 
 Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
